@@ -1,0 +1,13 @@
+{
+  "name": "mushroom-arena-pvp",
+  "version": "1.0.0",
+  "description": "PvP estratégico 2D estilo MapleStory com salas estilo DDTank",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5"
+  }
+}
