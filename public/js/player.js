@@ -1,5 +1,5 @@
 class MushroomPlayer {
-  constructor({ x, y, capColor, facing, isBot = false, spriteKey }) {
+  constructor({ x, y, capColor, facing, isBot = false, spriteKey, isLocalPlayer = false }) {
     this.startX = x;
     this.startY = y;
     this.w = 46;
@@ -7,6 +7,7 @@ class MushroomPlayer {
     this.capColor = capColor;
     this.isBot = isBot;
     this.spriteKey = spriteKey;
+    this.isLocalPlayer = isLocalPlayer;
     this.reset(facing);
   }
 
@@ -29,6 +30,7 @@ class MushroomPlayer {
     this.currentAnim = 'idle';
     this.animIndex = 0;
     this.animTimer = 0;
+    this.pulseTimer = 0;
   }
 
   get jumpSpecialReady() { return this.jumpSpecialTimer <= 0; }
@@ -76,6 +78,8 @@ class MushroomPlayer {
   }
 
   updateAnimation(dtMs) {
+    this.pulseTimer += dtMs * 0.006;
+
     let nextAnim = 'idle';
     if (this.stunFrames > 0) {
       nextAnim = 'hit';
@@ -187,9 +191,43 @@ class MushroomPlayer {
     if (this.y > 410) this.triggerJump();
   }
 
+  drawLocalIndicator(ctx) {
+    if (!this.isLocalPlayer) return;
+
+    const pulse = Math.sin(this.pulseTimer) * 2.5;
+
+    // 1. Anel luminoso azul ciano ao redor do personagem
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, -2, 34 + pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 2. Setinha discreta flutuando em cima para identificação instantânea no caos
+    const arrowY = -44 + Math.sin(this.pulseTimer * 1.4) * 3;
+    ctx.fillStyle = '#38bdf8';
+    ctx.strokeStyle = '#081220';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, arrowY + 8);
+    ctx.lineTo(-7, arrowY);
+    ctx.lineTo(7, arrowY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
   draw(ctx) {
     ctx.save();
     ctx.translate(Math.round(this.x + this.w / 2), Math.round(this.y + this.h / 2));
+
+    // Desenha o anel identificador antes de espelhar o personagem
+    this.drawLocalIndicator(ctx);
+
     ctx.scale(this.facing, 1);
 
     const activeList = (LOADED_FRAMES[this.spriteKey][this.currentAnim] || []).filter(Boolean);
