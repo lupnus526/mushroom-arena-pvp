@@ -66,6 +66,7 @@
         <div class="room-list-container" id="hall-room-list"></div>
       </div>
     </section>
+
     <section id="screen-room" class="screen">
       <div class="ddtank-room-box">
         <div class="room-top">
@@ -111,9 +112,50 @@
       <canvas id="game-canvas" width="900" height="500"></canvas>
 
       <div class="arena-controls">
-        <div class="dpad-modern">
-          <button id="btn-left" class="move-pad" aria-label="Esquerda">◀</button>
-          <button id="btn-right" class="move-pad" aria-label="Direita">▶</button>
+        <!-- Joystick Borboleta Azul Translúcida -->
+        <div id="butterfly-joystick" class="butterfly-joystick" aria-label="Controle Direcional">
+          <svg class="butterfly-base" viewBox="0 0 220 180" fill="none" xmlns="http://w3.org">
+            <defs>
+              <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.38" />
+              </linearGradient>
+            </defs>
+
+            <!-- Antenas -->
+            <path d="M106 62 C100 42, 88 32, 80 34" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="80" cy="34" r="2.5" fill="#bae6fd"/>
+            <path d="M114 62 C120 42, 132 32, 140 34" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="140" cy="34" r="2.5" fill="#bae6fd"/>
+
+            <!-- Asa Superior Esquerda -->
+            <path d="M104 82 C75 30, 15 15, 12 58 C10 88, 52 98, 96 94 Z"
+                  fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
+            <path d="M90 84 C68 50, 32 40, 28 62 C26 78, 55 85, 86 88"
+                  stroke="#bae6fd" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+
+            <!-- Asa Inferior Esquerda -->
+            <path d="M96 96 C55 98, 22 118, 35 148 C45 168, 75 155, 82 166 C88 174, 96 155, 105 112 Z"
+                  fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
+
+            <!-- Asa Superior Direita -->
+            <path d="M116 82 C145 30, 205 15, 208 58 C210 88, 168 98, 124 94 Z"
+                  fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
+            <path d="M130 84 C152 50, 188 40, 192 62 C194 78, 165 85, 134 88"
+                  stroke="#bae6fd" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+
+            <!-- Asa Inferior Direita -->
+            <path d="M124 96 C165 98, 198 118, 185 148 C175 168, 145 155, 138 166 C132 174, 124 155, 115 112 Z"
+                  fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
+
+            <!-- Setas direcionais laterais sutis -->
+            <polygon points="56,90 64,85 64,95" fill="#bae6fd" opacity="0.85"/>
+            <polygon points="164,90 156,85 156,95" fill="#bae6fd" opacity="0.85"/>
+          </svg>
+
+          <div class="butterfly-ring"></div>
+          <div id="butterfly-stick" class="butterfly-stick"></div>
         </div>
 
         <div class="skills-modern">
@@ -184,6 +226,7 @@
   <script src="js/player.js"></script>
   <script src="js/game.js"></script>
   <script src="js/lobby.js"></script>
+  <script src="js/joystick.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
