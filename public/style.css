@@ -747,4 +747,10 @@ input[type="text"] {
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
 }
 
+/* Move o botão do axolote para o canto inferior direito */
+.cozy-bottom-hud {
+  left: auto;
+  right: 26px;
+}
+
 
