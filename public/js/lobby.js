@@ -86,7 +86,7 @@ class LobbyManager {
     document.getElementById('btn-create-room').onclick = () => {
       if (this.socket && this.socket.connected) {
         this.socket.emit('create_room', {
-          name: `Sala de ${this.profile.name}`,
+          name: 'Sala',
           mapName: 'Fenda da Floresta',
           isPrivate: false
         });
@@ -94,7 +94,7 @@ class LobbyManager {
         const fakeId = Math.random().toString(36).substring(2, 6).toUpperCase();
         this.enterRoomState({
           id: fakeId,
-          name: `Sala de ${this.profile.name}`,
+          name: 'Sala',
           mapName: 'Fenda da Floresta',
           players: [{ id: 'local', name: this.profile.name, skin: 'p1', ready: true, slot: 1 }]
         });
@@ -123,12 +123,17 @@ class LobbyManager {
       this.showScreen('hall');
     };
 
+    document.getElementById('btn-train-ai').onclick = () => {
+      this.launchArena({ vsBot: true, mySlot: 1 });
+    };
+
     document.getElementById('btn-start-pvp').onclick = () => {
-      const vsBot = !this.currentRoom || this.currentRoom.players.length < 2;
-      if (this.socket && this.socket.connected && this.currentRoom) {
-        this.socket.emit('start_match', { vsBot });
-      } else {
-        this.launchArena({ vsBot: true, mySlot: 1 });
+      if (!this.currentRoom || this.currentRoom.players.length < 2) {
+        alert('Convide um amigo para ocupar o Slot 2 antes de iniciar o PvP!');
+        return;
+      }
+      if (this.socket && this.socket.connected) {
+        this.socket.emit('start_match', { vsBot: false });
       }
     };
 
@@ -143,6 +148,7 @@ class LobbyManager {
       document.getElementById('invite-toast').classList.add('hidden');
     };
   }
+
   initSocket() {
     if (!this.socket) return;
 
@@ -163,7 +169,6 @@ class LobbyManager {
       this.renderFriends();
     });
 
-    // Atualiza o Ranking Global ao vivo vindo do servidor Node.js
     this.socket.on('ranking_updated', (rankingList) => {
       this.serverRanking = Array.isArray(rankingList) ? rankingList : [];
       const meOnServer = this.serverRanking.find(item => item.name === this.profile.name);
@@ -214,7 +219,6 @@ class LobbyManager {
     const list = document.getElementById('ranking-list');
     if (!list) return;
 
-    // Usa o ranking ao vivo do servidor ou monta a lista local se estiver offline
     const baseList = this.serverRanking.length > 0
       ? [...this.serverRanking]
       : [
@@ -297,7 +301,7 @@ class LobbyManager {
     container.innerHTML = this.publicRooms.map(r => `
       <div class="ddtank-room-card">
         <div>
-          <h4>#${r.id} • ${r.name}</h4>
+          <h4>#${r.id} • Sala de ${r.hostName}</h4>
           <small>Mapa: ${r.mapName} • Jogadores: ${r.playersCount}/2</small>
         </div>
         <button class="btn-cyan-sm join-hall-btn" data-id="${r.id}">Entrar</button>
@@ -315,7 +319,7 @@ class LobbyManager {
     this.currentRoom = room;
     this.showScreen('room');
     document.getElementById('room-code-display').textContent = `#${room.id}`;
-    document.getElementById('room-title-display').textContent = `${room.name} — ${room.mapName}`;
+    document.getElementById('room-title-display').textContent = 'Sala';
 
     const p1 = room.players[0];
     const p2 = room.players[1];
@@ -325,16 +329,30 @@ class LobbyManager {
       document.getElementById('slot1-img').src = 'assets/idle/p1_1.png';
     }
 
+    const slot2Card = document.getElementById('slot2-card');
+    const slot2EmptyIcon = document.getElementById('slot2-empty-icon');
+    const slot2Img = document.getElementById('slot2-img');
+    const slot2Name = document.getElementById('slot2-name');
+    const slot2Status = document.getElementById('slot2-status');
+    const btnStartPvp = document.getElementById('btn-start-pvp');
+
     if (p2) {
-      document.getElementById('slot2-name').textContent = p2.name;
-      document.getElementById('slot2-img').src = 'assets/idle/p1_1.png';
-      document.getElementById('slot2-status').textContent = 'CONECTADO';
-      document.getElementById('slot2-status').classList.add('ready');
+      slot2Card.classList.remove('empty-slot');
+      slot2EmptyIcon.classList.add('hidden');
+      slot2Img.classList.remove('hidden');
+      slot2Img.src = 'assets/idle/p1_1.png';
+      slot2Name.textContent = p2.name;
+      slot2Status.textContent = 'PRONTO';
+      slot2Status.classList.add('ready');
+      btnStartPvp.disabled = false;
     } else {
-      document.getElementById('slot2-name').textContent = 'Rival (IA) ou Convide um Amigo';
-      document.getElementById('slot2-img').src = 'assets/idle/p1_1.png';
-      document.getElementById('slot2-status').textContent = 'AGUARDANDO / IA';
-      document.getElementById('slot2-status').classList.remove('ready');
+      slot2Card.classList.add('empty-slot');
+      slot2EmptyIcon.classList.remove('hidden');
+      slot2Img.classList.add('hidden');
+      slot2Name.textContent = 'Vaga Aberta';
+      slot2Status.textContent = 'AGUARDANDO AMIGO';
+      slot2Status.classList.remove('ready');
+      btnStartPvp.disabled = true;
     }
   }
 
@@ -353,3 +371,4 @@ class LobbyManager {
     }
   }
 }
+
