@@ -63,9 +63,14 @@ function startMatchFromInfo(info) {
   offlineScores = Array.of(0, 0);
   offlineRound = 1;
 
+  // Todos começam com o mesmo cogumelo laranja ('p1'), e apenas você tem o anel identificador
   game.p1.spriteKey = 'p1';
-  game.p2.spriteKey = 'p2';
+  game.p1.isLocalPlayer = true;
+
+  game.p2.spriteKey = 'p1';
+  game.p2.isLocalPlayer = false;
   game.p2.isBot = info.vsBot;
+
   game.startMatch({
     mySlot: info.mySlot || 1,
     isOnlinePvP: !info.vsBot && !!lobby.socket
