@@ -106,7 +106,6 @@
         </div>
       </div>
     </section>
-
     <section id="screen-arena" class="screen">
       <button id="btn-exit-match" class="arena-exit-btn">Sair</button>
       <canvas id="game-canvas" width="900" height="500"></canvas>
@@ -123,33 +122,27 @@
               </linearGradient>
             </defs>
 
-            <!-- Antenas -->
             <path d="M106 62 C100 42, 88 32, 80 34" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
             <circle cx="80" cy="34" r="2.5" fill="#bae6fd"/>
             <path d="M114 62 C120 42, 132 32, 140 34" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
             <circle cx="140" cy="34" r="2.5" fill="#bae6fd"/>
 
-            <!-- Asa Superior Esquerda -->
             <path d="M104 82 C75 30, 15 15, 12 58 C10 88, 52 98, 96 94 Z"
                   fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
             <path d="M90 84 C68 50, 32 40, 28 62 C26 78, 55 85, 86 88"
                   stroke="#bae6fd" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
 
-            <!-- Asa Inferior Esquerda -->
             <path d="M96 96 C55 98, 22 118, 35 148 C45 168, 75 155, 82 166 C88 174, 96 155, 105 112 Z"
                   fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
 
-            <!-- Asa Superior Direita -->
             <path d="M116 82 C145 30, 205 15, 208 58 C210 88, 168 98, 124 94 Z"
                   fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
             <path d="M130 84 C152 50, 188 40, 192 62 C194 78, 165 85, 134 88"
                   stroke="#bae6fd" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
 
-            <!-- Asa Inferior Direita -->
             <path d="M124 96 C165 98, 198 118, 185 148 C175 168, 145 155, 138 166 C132 174, 124 155, 115 112 Z"
                   fill="url(#wingGrad)" stroke="#7dd3fc" stroke-width="1.8"/>
 
-            <!-- Setas direcionais laterais sutis -->
             <polygon points="56,90 64,85 64,95" fill="#bae6fd" opacity="0.85"/>
             <polygon points="164,90 156,85 156,95" fill="#bae6fd" opacity="0.85"/>
           </svg>
@@ -158,18 +151,64 @@
           <div id="butterfly-stick" class="butterfly-stick"></div>
         </div>
 
+        <!-- Botões Esféricos de Cogumelos Mágicos (Dash + Pulo) -->
         <div class="skills-modern">
-          <button id="btn-dash" class="skill-btn dash-skill">
-            <span class="skill-icon">⚡</span>
-            <div class="skill-info">
+          <!-- DASH: Cogumelo Veloz com Vento -->
+          <button id="btn-dash" class="magic-orb-btn dash-orb" aria-label="Dash">
+            <svg class="orb-svg" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+              <defs>
+                <linearGradient id="mushDashGrad" x1="20%" y1="15%" x2="85%" y2="85%">
+                  <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+              <path d="M14 44 H40 C44 44, 44 38, 39 38" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <path d="M10 54 H44 C49 54, 49 61, 43 61" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+              <path d="M18 64 H36" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <g transform="translate(56, 48) rotate(16)">
+                <path d="M-23 2 C-23 -18, 23 -18, 23 2 C13 6, -13 6, -23 2 Z"
+                      fill="url(#mushDashGrad)" stroke="#bae6fd" stroke-width="2"/>
+                <circle cx="-9" cy="-7" r="2.8" fill="#e0f2fe" opacity="0.85"/>
+                <circle cx="4" cy="-9" r="3.6" fill="#e0f2fe" opacity="0.9"/>
+                <circle cx="13" cy="-4" r="2.2" fill="#e0f2fe" opacity="0.8"/>
+                <path d="M-8 4 L-10 19 C-10 23, 10 23, 10 19 L8 4"
+                      fill="rgba(186, 230, 253, 0.25)" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <circle cx="82" cy="26" r="1.8" fill="#e0f2fe"/>
+              <circle cx="24" cy="30" r="1.5" fill="#7dd3fc"/>
+            </svg>
+            <div class="orb-label">
               <strong>DASH</strong>
               <small id="cd-dash">2x PRONTO</small>
             </div>
           </button>
 
-          <button id="btn-jump" class="skill-btn jump-skill">
-            <span class="skill-icon">🪽</span>
-            <div class="skill-info">
+          <!-- PULO: Cogumelo Mola -->
+          <button id="btn-jump" class="magic-orb-btn jump-orb" aria-label="Pulo">
+            <svg class="orb-svg" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+              <defs>
+                <linearGradient id="mushJumpGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+                  <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.3" />
+                </linearGradient>
+              </defs>
+              <!-- Chapéu do Cogumelo -->
+              <path d="M26 42 C26 20, 74 20, 74 42 C62 47, 38 47, 26 42 Z"
+                    fill="url(#mushJumpGrad)" stroke="#bae6fd" stroke-width="2"/>
+              <circle cx="39" cy="32" r="3" fill="#e0f2fe" opacity="0.85"/>
+              <circle cx="52" cy="29" r="4" fill="#e0f2fe" opacity="0.92"/>
+              <circle cx="64" cy="34" r="2.5" fill="#e0f2fe" opacity="0.8"/>
+              <!-- Tronco em formato de mola -->
+              <path d="M43 45 C58 47, 58 53, 42 55 C58 57, 58 63, 43 65"
+                    stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <!-- Ondas e setas de impulso para cima -->
+              <ellipse cx="50" cy="70" rx="16" ry="4" stroke="#7dd3fc" stroke-width="1.6" opacity="0.75"/>
+              <path d="M22 56 L22 44 M18 48 L22 44 L26 48" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+              <path d="M78 56 L78 44 M74 48 L78 44 L82 48" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+              <circle cx="32" cy="20" r="1.6" fill="#e0f2fe"/>
+              <circle cx="68" cy="21" r="1.6" fill="#7dd3fc"/>
+            </svg>
+            <div class="orb-label">
               <strong>PULO</strong>
               <small id="cd-jump">2x PRONTO</small>
             </div>
@@ -177,7 +216,6 @@
         </div>
       </div>
     </section>
-
     <aside id="friends-drawer" class="friends-drawer hidden">
       <div class="drawer-header">
         <h3>👥 Amigos & Online</h3>
