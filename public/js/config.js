@@ -11,7 +11,6 @@ const CONFIG = {
   KNOCKBACK_Y: -8.5
 };
 
-// Mapa com buracos estratégicos entre as ilhas flutuantes
 const ARENA_PLATFORMS = [
   { x: 60,  y: 370, w: 220, h: 36 },
   { x: 330, y: 340, w: 240, h: 36 },
@@ -20,7 +19,6 @@ const ARENA_PLATFORMS = [
   { x: 540, y: 235, w: 150, h: 24 }
 ];
 
-// Quantidade de quadros (120x120) dentro de cada subpasta
 const FOLDER_ANIMS = {
   idle: { count: 3, fps: 6,  loop: true },
   walk: { count: 4, fps: 10, loop: true },
@@ -29,16 +27,12 @@ const FOLDER_ANIMS = {
   hit:  { count: 2, fps: 8,  loop: true }
 };
 
-const STRIP_CONFIG = {
-  explosion: { src: 'assets/map/exp.png', frames: 4, fps: 14 }
-};
-
-// Todos os jogadores começam com a skin padrão 'p1' (cogumelo laranja)
 const LOADED_FRAMES = {
   p1: { idle: [], walk: [], jump: [], dash: [], hit: [] }
 };
 
 const LOADED_IMAGES = {};
+const EXPLOSION_FRAMES = [];
 
 for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
   for (let i = 1; i <= info.count; i++) {
@@ -50,6 +44,14 @@ for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
   }
 }
 
+for (let i = 1; i <= 5; i++) {
+  const eImg = new Image();
+  eImg.src = `assets/map/explosion/exp_${i}.png`;
+  eImg.onload = () => {
+    EXPLOSION_FRAMES[i - 1] = eImg;
+  };
+}
+
 const bgImg = new Image();
 bgImg.src = 'assets/map/bg.png';
 bgImg.onload = () => { LOADED_IMAGES.bg = bgImg; };
@@ -57,7 +59,3 @@ bgImg.onload = () => { LOADED_IMAGES.bg = bgImg; };
 const platImg = new Image();
 platImg.src = 'assets/map/platform.png';
 platImg.onload = () => { LOADED_IMAGES.platform = platImg; };
-
-const expImg = new Image();
-expImg.src = STRIP_CONFIG.explosion.src;
-expImg.onload = () => { LOADED_IMAGES.explosion = expImg; };
