@@ -221,17 +221,16 @@ class ArenaGame {
     this.p1.draw(ctx);
     this.p2.draw(ctx);
 
-    const expImg = LOADED_IMAGES.explosion;
-    const expFrames = STRIP_CONFIG.explosion.frames;
-
+    const validFrames = EXPLOSION_FRAMES.filter(Boolean);
     this.explosions = this.explosions.filter(exp => exp.life > 0);
+
     for (const exp of this.explosions) {
       const progress = 1 - exp.life / 20;
-      if (expImg && expImg.complete && expImg.width > 0) {
-        const frameW = expImg.width / expFrames;
-        const idx = Math.min(expFrames - 1, Math.floor(progress * expFrames));
+      if (validFrames.length > 0) {
+        const idx = Math.min(validFrames.length - 1, Math.floor(progress * validFrames.length));
+        const frameImg = validFrames[idx];
         const size = 96 + progress * 48;
-        ctx.drawImage(expImg, idx * frameW, 0, frameW, expImg.height, exp.x - size / 2, exp.y - size / 2, size, size);
+        ctx.drawImage(frameImg, exp.x - size / 2, exp.y - size / 2, size, size);
       }
       exp.life--;
     }
