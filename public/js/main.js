@@ -137,15 +137,11 @@ document.getElementById('btn-exit-match').onclick = () => {
   lobby.showScreen('room');
 };
 
-const bindHold = (btnId, prop) => {
-  const el = document.getElementById(btnId);
-  el.addEventListener('pointerdown', () => { game.input[prop] = true; });
-  el.addEventListener('pointerup', () => { game.input[prop] = false; });
-  el.addEventListener('pointerleave', () => { game.input[prop] = false; });
-};
-
-bindHold('btn-left', 'left');
-bindHold('btn-right', 'right');
+// Inicializa o Joystick de Borboleta Azul no lugar dos botões < e >
+const butterflyJoy = new ButterflyJoystick('butterfly-joystick', 'butterfly-stick', (state) => {
+  game.input.left = state.left;
+  game.input.right = state.right;
+});
 
 document.getElementById('btn-jump').addEventListener('pointerdown', () => game.p1.triggerJump());
 document.getElementById('btn-dash').addEventListener('pointerdown', () => game.p1.triggerDash());
@@ -161,6 +157,7 @@ window.addEventListener('keyup', (e) => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') game.input.left = false;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') game.input.right = false;
 });
+
 // TELA CHEIA AUTOMÁTICA AO TOCAR NO CELULAR (Esconde a barra do navegador mobile)
 function requestMobileFullscreen() {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -180,4 +177,3 @@ function requestMobileFullscreen() {
 }
 
 document.addEventListener('pointerdown', requestMobileFullscreen, { passive: true });
-
