@@ -6,7 +6,82 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Mushroom Arena — Lobby & PvP</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <style>
+    .skills-modern {
+      display: flex !important;
+      gap: 14px !important;
+      pointer-events: auto !important;
+      align-items: flex-end !important;
+    }
+
+    .magic-orb-btn {
+      position: relative !important;
+      width: 78px !important;
+      height: 78px !important;
+      border-radius: 50% !important;
+      border: 2px solid rgba(125, 211, 252, 0.85) !important;
+      background: radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.42), rgba(14, 165, 233, 0.25) 55%, rgba(2, 132, 199, 0.55) 100%) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.55),
+        inset 0 0 14px rgba(186, 230, 253, 0.65) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      outline: none !important;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      transition: transform 0.08s ease, box-shadow 0.2s ease !important;
+    }
+
+    .magic-orb-btn:active {
+      transform: scale(0.9) !important;
+    }
+
+    .magic-orb-btn.special-ready {
+      border-color: #e0f2fe !important;
+      box-shadow:
+        0 0 24px rgba(56, 189, 248, 0.85),
+        inset 0 0 18px rgba(224, 242, 254, 0.75) !important;
+    }
+
+    .orb-svg {
+      width: 54px !important;
+      height: 54px !important;
+      margin-top: -10px !important;
+      filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.8)) !important;
+      pointer-events: none !important;
+    }
+
+    .orb-label {
+      position: absolute !important;
+      bottom: 6px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      line-height: 1.02 !important;
+      pointer-events: none !important;
+      text-shadow: 0 1px 4px rgba(4, 15, 28, 0.95) !important;
+    }
+
+    .orb-label strong {
+      font-size: 0.64rem !important;
+      font-weight: 800 !important;
+      color: #f0f9ff !important;
+      letter-spacing: 0.4px !important;
+    }
+
+    .orb-label small {
+      font-size: 0.48rem !important;
+      font-weight: 700 !important;
+      color: #bae6fd !important;
+    }
+  </style>
 </head>
 <body>
   <div id="app">
