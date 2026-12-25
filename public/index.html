@@ -41,10 +41,9 @@
         </div>
       </section>
 
-      <!-- Botão Jogar com sua arte recortada btn_play.png (sem fundo de CSS e sem texto) -->
       <div class="cozy-bottom-hud">
         <button id="btn-open-hall" class="art-creature-btn" title="Jogar / Entrar nas Salas">
-          <img src="assets/map/btn_play.png" alt="Jogar" />
+          <img src="assets/map/btn_play.png" onerror="this.src='assets/idle/p1_1.png'" alt="Jogar" />
         </button>
       </div>
     </main>
@@ -73,7 +72,7 @@
         <div class="room-top">
           <div>
             <span class="room-code-badge">CÓDIGO: <strong id="room-code-display">#0000</strong></span>
-            <h2 id="room-title-display">Sala de Batalha — Fenda da Floresta</h2>
+            <h2 id="room-title-display">Sala</h2>
           </div>
           <div class="room-top-btns">
             <button id="btn-copy-invite" class="btn-cyan-sm">🔗 Copiar Convite</button>
@@ -91,17 +90,19 @@
 
           <div class="vs-emblem">VS</div>
 
-          <div class="slot-card challenger" id="slot2-card">
+          <div class="slot-card challenger empty-slot" id="slot2-card">
             <span class="slot-tag">JOGADOR 2</span>
-            <img id="slot2-img" src="assets/idle/p1_1.png" alt="P2" />
-            <strong id="slot2-name">Aguardando oponente...</strong>
-            <span class="ready-pill" id="slot2-status">VAZIO</span>
+            <div id="slot2-empty-icon" class="empty-slot-plus">+</div>
+            <img id="slot2-img" src="assets/idle/p1_1.png" class="hidden" alt="P2" />
+            <strong id="slot2-name">Vaga Aberta</strong>
+            <span class="ready-pill" id="slot2-status">AGUARDANDO AMIGO</span>
           </div>
         </div>
 
         <div class="room-footer">
-          <button id="btn-invite-from-room" class="btn-gold-outline">📩 Convidar Amigo Online</button>
-          <button id="btn-start-pvp" class="btn-play-cyan">Iniciar Partida (PvP / Treino IA)</button>
+          <button id="btn-invite-from-room" class="btn-gold-outline">📩 Convidar Amigo</button>
+          <button id="btn-train-ai" class="btn-orange-sm">🤖 Treinar com IA</button>
+          <button id="btn-start-pvp" class="btn-play-cyan" disabled>⚔️ Iniciar PvP</button>
         </div>
       </div>
     </section>
