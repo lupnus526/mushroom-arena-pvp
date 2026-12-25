@@ -975,3 +975,141 @@ input[type="text"] {
   transform: scale(1.06);
 }
 
+/* OTIMIZAÇÃO COMPLETA PARA CELULAR MOBILE (Landscape e Portrait) */
+html, body, #app {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+@media (max-width: 920px) {
+  /* Barra superior compacta no celular */
+  .cozy-topbar {
+    padding: 8px 12px;
+    height: auto;
+    gap: 6px;
+  }
+
+  .cozy-pill {
+    padding: 5px 11px;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .avatar-box {
+    width: 32px;
+    height: 32px;
+  }
+
+  .avatar-box img {
+    width: 28px;
+    height: 28px;
+  }
+
+  #topbar-location {
+    font-size: 0.65rem;
+  }
+
+  /* Destaque do personagem e botão Axolote no Lobby Mobile */
+  .cozy-stage {
+    margin-top: 38px;
+    margin-right: 0;
+  }
+
+  .cozy-stage h1 {
+    font-size: 1.45rem;
+  }
+
+  .character-stage {
+    width: 115px;
+    height: 115px;
+  }
+
+  .character-stage img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .cozy-bottom-hud {
+    bottom: 14px;
+    right: 16px;
+  }
+
+  .art-creature-btn {
+    width: 74px;
+    height: 74px;
+  }
+
+  /* Salão de Batalha e Sala de Espera compactos no celular */
+  .ddtank-panel,
+  .ddtank-room-box {
+    padding: 14px 16px;
+    border-radius: 18px;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  .panel-header h2,
+  .room-top h2 {
+    font-size: 1.15rem;
+  }
+
+  .ddtank-slots {
+    margin: 12px 0;
+    gap: 12px;
+  }
+
+  .slot-card {
+    width: 145px;
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .slot-card img,
+  .empty-slot-plus {
+    width: 54px;
+    height: 54px;
+    font-size: 1.5rem;
+  }
+
+  .vs-emblem {
+    font-size: 1.3rem;
+  }
+
+  .room-footer {
+    gap: 8px;
+  }
+
+  .room-footer .btn-gold-outline,
+  .room-footer .btn-orange-sm,
+  .room-footer .btn-play-cyan {
+    padding: 9px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Controles ergonômicos na Arena Mobile (bem visíveis acima da barra do celular) */
+  #screen-arena,
+  #game-canvas {
+    height: 100dvh;
+  }
+
+  .arena-controls {
+    bottom: 14px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .move-pad {
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+  }
+
+  .skill-btn {
+    min-width: 112px;
+    height: 56px;
+    padding: 0 12px;
+  }
+}
+
