@@ -161,3 +161,23 @@ window.addEventListener('keyup', (e) => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') game.input.left = false;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') game.input.right = false;
 });
+// TELA CHEIA AUTOMÁTICA AO TOCAR NO CELULAR (Esconde a barra do navegador mobile)
+function requestMobileFullscreen() {
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!isMobile) return;
+
+  const docEl = document.documentElement;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    if (req) {
+      req.call(docEl).then(() => {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      }).catch(() => {});
+    }
+  }
+}
+
+document.addEventListener('pointerdown', requestMobileFullscreen, { passive: true });
+
