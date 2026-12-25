@@ -24,10 +24,8 @@
 
       <div class="topbar-actions">
         <button id="btn-open-ranking" class="cozy-pill action-pill">🏆 Ranking</button>
-        <div class="cozy-pill">Vitórias: <strong id="topbar-wins">0</strong></div>
         <button id="btn-friends-toggle" class="cozy-pill action-pill">👥 Amigos (<span id="online-count">1</span>)</button>
         <button id="btn-sound" class="cozy-pill action-pill">Som: On</button>
-        <button id="btn-exit-match" class="cozy-pill exit-pill hidden">Sair</button>
       </div>
     </header>
 
@@ -66,7 +64,6 @@
         <div class="room-list-container" id="hall-room-list"></div>
       </div>
     </section>
-
     <section id="screen-room" class="screen">
       <div class="ddtank-room-box">
         <div class="room-top">
@@ -108,6 +105,7 @@
     </section>
 
     <section id="screen-arena" class="screen">
+      <button id="btn-exit-match" class="arena-exit-btn">Sair</button>
       <canvas id="game-canvas" width="900" height="500"></canvas>
 
       <div class="arena-controls">
@@ -187,4 +185,3 @@
   <script src="js/main.js"></script>
 </body>
 </html>
-
