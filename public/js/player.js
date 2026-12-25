@@ -144,6 +144,17 @@ class MushroomPlayer {
 
     const prevBottom = this.y + this.h;
     this.x += this.vx;
+
+    // Paredes invisíveis nas bordas esquerda e direita do mapa
+    if (this.x < 12) {
+      this.x = 12;
+      this.vx = 0;
+    }
+    if (this.x + this.w > CONFIG.WIDTH - 12) {
+      this.x = CONFIG.WIDTH - 12 - this.w;
+      this.vx = 0;
+    }
+
     this.y += this.vy;
 
     this.onGround = false;
@@ -196,7 +207,6 @@ class MushroomPlayer {
 
     const pulse = Math.sin(this.pulseTimer) * 2.5;
 
-    // 1. Anel luminoso azul ciano ao redor do personagem
     ctx.save();
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
     ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
@@ -206,7 +216,6 @@ class MushroomPlayer {
     ctx.fill();
     ctx.stroke();
 
-    // 2. Setinha discreta flutuando em cima para identificação instantânea no caos
     const arrowY = -44 + Math.sin(this.pulseTimer * 1.4) * 3;
     ctx.fillStyle = '#38bdf8';
     ctx.strokeStyle = '#081220';
@@ -225,7 +234,6 @@ class MushroomPlayer {
     ctx.save();
     ctx.translate(Math.round(this.x + this.w / 2), Math.round(this.y + this.h / 2));
 
-    // Desenha o anel identificador antes de espelhar o personagem
     this.drawLocalIndicator(ctx);
 
     ctx.scale(this.facing, 1);
