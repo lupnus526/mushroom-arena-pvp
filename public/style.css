@@ -894,4 +894,45 @@ input[type="text"] {
   flex-wrap: wrap;
 }
 
+/* SLOT VAZIO E BOTÕES DA SALA */
+.slot-card.empty-slot {
+  border: 2px dashed rgba(134, 239, 172, 0.4);
+  background: rgba(10, 28, 27, 0.45);
+}
+
+.empty-slot-plus {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px dashed rgba(134, 239, 172, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #86efac;
+  opacity: 0.7;
+}
+
+.btn-play-cyan:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  box-shadow: none;
+  transform: none;
+}
+
+.room-footer {
+  gap: 10px;
+}
+
+.room-footer .btn-orange-sm {
+  padding: 14px 20px;
+  font-size: 0.95rem;
+}
+
+.room-footer .btn-play-cyan {
+  padding: 14px 26px;
+  font-size: 1rem;
+}
+
 
