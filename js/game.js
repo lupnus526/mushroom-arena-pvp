@@ -19,10 +19,10 @@ class ArenaGame {
     this.collisionCooldown = 0;
 
     this.p1 = new MushroomPlayer({
-      x: 140, y: 280, capColor: '#ed8936', facing: 1, spriteKey: 'p1'
+      x: 140, y: 280, capColor: '#ed8936', facing: 1, spriteKey: 'p1', isLocalPlayer: true
     });
     this.p2 = new MushroomPlayer({
-      x: 710, y: 280, capColor: '#805ad5', facing: -1, isBot: true, spriteKey: 'p2'
+      x: 710, y: 280, capColor: '#805ad5', facing: -1, isBot: true, spriteKey: 'p1', isLocalPlayer: false
     });
   }
 
@@ -123,7 +123,6 @@ class ArenaGame {
       }
     }
   }
-
   updateHUD() {
     const dashBtn = document.getElementById('btn-dash');
     const jumpBtn = document.getElementById('btn-jump');
@@ -149,34 +148,53 @@ class ArenaGame {
 
   drawScoreboard(ctx) {
     ctx.save();
-    ctx.fillStyle = 'rgba(8, 18, 32, 0.78)';
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-    ctx.lineWidth = 2;
+
+    const boxW = 216;
+    const boxH = 30;
+    const boxX = CONFIG.WIDTH / 2 - boxW / 2;
+    const boxY = 12;
+
+    ctx.fillStyle = 'rgba(12, 32, 30, 0.78)';
+    ctx.strokeStyle = 'rgba(134, 239, 172, 0.65)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(CONFIG.WIDTH / 2 - 150, 12, 300, 42, 14);
+    ctx.roundRect(boxX, boxY, boxW, boxH, 999);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 15px sans-serif';
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillText(
       `P1  ${this.scores[0]}   •   ROUND ${this.currentRound}/4   •   ${this.scores[1]}  P2`,
       CONFIG.WIDTH / 2,
-      38
+      boxY + boxH / 2 + 1
     );
 
     if (this.bannerTimer > 0) {
       this.bannerTimer--;
-      ctx.fillStyle = 'rgba(8, 18, 32, 0.72)';
-      ctx.beginPath();
-      ctx.roundRect(CONFIG.WIDTH / 2 - 180, 110, 360, 56, 16);
-      ctx.fill();
+      const alpha = Math.min(1, this.bannerTimer / 20);
+      ctx.globalAlpha = alpha;
 
-      ctx.fillStyle = '#fde047';
-      ctx.font = '900 24px sans-serif';
-      ctx.fillText(this.bannerText, CONFIG.WIDTH / 2, 146);
+      const bW = 210;
+      const bH = 36;
+      const bX = CONFIG.WIDTH / 2 - bW / 2;
+      const bY = 54;
+
+      ctx.fillStyle = 'rgba(12, 32, 30, 0.85)';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bX, bY, bW, bH, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '800 15px sans-serif';
+      ctx.fillText(this.bannerText, CONFIG.WIDTH / 2, bY + bH / 2 + 1);
     }
+
     ctx.restore();
   }
 
@@ -203,17 +221,17 @@ class ArenaGame {
     this.p1.draw(ctx);
     this.p2.draw(ctx);
 
-    const expImg = LOADED_IMAGES.explosion;
-    const expFrames = STRIP_CONFIG.explosion.frames;
-
+    // Desenha os quadros individuais carregados de assets/map/explosion/
+    const validFrames = EXPLOSION_FRAMES.filter(Boolean);
     this.explosions = this.explosions.filter(exp => exp.life > 0);
+
     for (const exp of this.explosions) {
       const progress = 1 - exp.life / 20;
-      if (expImg && expImg.complete && expImg.width > 0) {
-        const frameW = expImg.width / expFrames;
-        const idx = Math.min(expFrames - 1, Math.floor(progress * expFrames));
+      if (validFrames.length > 0) {
+        const idx = Math.min(validFrames.length - 1, Math.floor(progress * validFrames.length));
+        const frameImg = validFrames[idx];
         const size = 96 + progress * 48;
-        ctx.drawImage(expImg, idx * frameW, 0, frameW, expImg.height, exp.x - size / 2, exp.y - size / 2, size, size);
+        ctx.drawImage(frameImg, exp.x - size / 2, exp.y - size / 2, size, size);
       }
       exp.life--;
     }
