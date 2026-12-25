@@ -33,22 +33,20 @@ const STRIP_CONFIG = {
   explosion: { src: 'assets/map/exp.png', frames: 4, fps: 14 }
 };
 
+// Todos os jogadores começam com a skin padrão 'p1' (cogumelo laranja)
 const LOADED_FRAMES = {
-  p1: { idle: [], walk: [], jump: [], dash: [], hit: [] },
-  p2: { idle: [], walk: [], jump: [], dash: [], hit: [] }
+  p1: { idle: [], walk: [], jump: [], dash: [], hit: [] }
 };
 
 const LOADED_IMAGES = {};
 
-for (const charKey of ['p1', 'p2']) {
-  for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
-    for (let i = 1; i <= info.count; i++) {
-      const img = new Image();
-      img.src = `assets/${animName}/${charKey}_${i}.png`;
-      img.onload = () => {
-        LOADED_FRAMES[charKey][animName][i - 1] = img;
-      };
-    }
+for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
+  for (let i = 1; i <= info.count; i++) {
+    const img = new Image();
+    img.src = `assets/${animName}/p1_${i}.png`;
+    img.onload = () => {
+      LOADED_FRAMES.p1[animName][i - 1] = img;
+    };
   }
 }
 
