@@ -753,4 +753,145 @@ input[type="text"] {
   right: 26px;
 }
 
+/* SALÃO DE BATALHA & SALA DE ESPERA FOFA TRANSLÚCIDA (Mostrando o Lobby atrás) */
+#app {
+  background: url('assets/map/lobby_bg.png') center center / cover no-repeat;
+}
+
+#screen-hall,
+#screen-room {
+  background: rgba(6, 18, 20, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 5;
+}
+
+.ddtank-panel,
+.ddtank-room-box {
+  width: 680px;
+  max-width: 92vw;
+  background: rgba(16, 42, 39, 0.78);
+  backdrop-filter: blur(14px);
+  border: 2.5px solid #86efac;
+  border-radius: 26px;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(134, 239, 172, 0.12);
+}
+
+.panel-header,
+.room-top {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+}
+
+.panel-header h2,
+.room-top h2 {
+  font-size: 1.45rem;
+  color: #fef08a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.panel-header p {
+  color: #dcfce7;
+  font-size: 0.88rem;
+}
+
+.hall-tools,
+.room-top-btns {
+  justify-content: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.hall-tools input[type="text"] {
+  width: 165px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1.5px solid rgba(134, 239, 172, 0.45);
+  background: rgba(9, 24, 23, 0.75);
+  color: #fff;
+  font-weight: 700;
+}
+
+.hall-tools input[type="text"]::placeholder {
+  color: #86efac;
+  opacity: 0.65;
+}
+
+.btn-cyan-sm,
+.btn-orange-sm,
+.btn-dark-sm {
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.btn-cyan-sm:hover,
+.btn-orange-sm:hover,
+.btn-dark-sm:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn-cyan-sm {
+  background: linear-gradient(180deg, #2dd4bf, #0d9488);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+
+.btn-orange-sm {
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+}
+
+.btn-dark-sm {
+  background: rgba(15, 35, 34, 0.85);
+  border: 1.5px solid rgba(134, 239, 172, 0.35);
+  color: #dcfce7;
+}
+
+.room-list-container {
+  margin-top: 18px;
+  grid-template-columns: 1fr;
+  max-height: 240px;
+}
+
+.ddtank-room-card {
+  background: rgba(10, 28, 27, 0.72);
+  border: 1.5px solid rgba(134, 239, 172, 0.3);
+  border-radius: 18px;
+  padding: 16px 20px;
+}
+
+.ddtank-room-card h4 {
+  color: #fde047;
+  font-size: 1rem;
+}
+
+.ddtank-room-card small {
+  color: #bbf7d0;
+  margin-top: 3px;
+}
+
+/* Cartões dos 2 jogadores dentro da Sala de Espera */
+.ddtank-slots {
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.slot-card {
+  width: 215px;
+  background: rgba(10, 28, 27, 0.76);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.room-footer {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 
