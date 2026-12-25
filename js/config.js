@@ -29,16 +29,12 @@ const FOLDER_ANIMS = {
   hit:  { count: 2, fps: 8,  loop: true }
 };
 
-const STRIP_CONFIG = {
-  explosion: { src: 'assets/map/exp.png', frames: 4, fps: 14 }
-};
-
-// Todos os jogadores começam com a skin padrão 'p1' (cogumelo laranja)
 const LOADED_FRAMES = {
   p1: { idle: [], walk: [], jump: [], dash: [], hit: [] }
 };
 
 const LOADED_IMAGES = {};
+const EXPLOSION_FRAMES = [];
 
 for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
   for (let i = 1; i <= info.count; i++) {
@@ -50,6 +46,15 @@ for (const [animName, info] of Object.entries(FOLDER_ANIMS)) {
   }
 }
 
+// Carrega os 5 quadros individuais de assets/map/explosion/exp_1.png ... exp_5.png
+for (let i = 1; i <= 5; i++) {
+  const eImg = new Image();
+  eImg.src = `assets/map/explosion/exp_${i}.png`;
+  eImg.onload = () => {
+    EXPLOSION_FRAMES[i - 1] = eImg;
+  };
+}
+
 const bgImg = new Image();
 bgImg.src = 'assets/map/bg.png';
 bgImg.onload = () => { LOADED_IMAGES.bg = bgImg; };
@@ -57,7 +62,3 @@ bgImg.onload = () => { LOADED_IMAGES.bg = bgImg; };
 const platImg = new Image();
 platImg.src = 'assets/map/platform.png';
 platImg.onload = () => { LOADED_IMAGES.platform = platImg; };
-
-const expImg = new Image();
-expImg.src = STRIP_CONFIG.explosion.src;
-expImg.onload = () => { LOADED_IMAGES.explosion = expImg; };
