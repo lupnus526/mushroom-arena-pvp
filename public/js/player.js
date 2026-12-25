@@ -206,7 +206,7 @@ class MushroomPlayer {
     if (!this.isLocalPlayer) return;
 
     const pulse = Math.sin(this.pulseTimer) * 2.5;
-    const visualOffsetY = 8; // Acompanha a descida visual do cogumelo até a grama
+    const visualOffsetY = 11; // Ajuste fino (+3px) para acompanhar os pés na grama
 
     ctx.save();
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
@@ -246,10 +246,10 @@ class MushroomPlayer {
 
     if (img && img.complete && img.width > 0) {
       const drawSize = 68;
-      // Desce 4px em relação ao centro (+4 em vez de -6) para os pés encostarem na grama
+      // Ajuste fino: +7px para os pés encostarem exatamente na grama
       ctx.drawImage(
         img,
-        -drawSize / 2, -drawSize / 2 + 4, drawSize, drawSize
+        -drawSize / 2, -drawSize / 2 + 7, drawSize, drawSize
       );
     } else {
       ctx.fillStyle = '#fff5eb';
