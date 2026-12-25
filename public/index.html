@@ -8,8 +8,9 @@
 </head>
 <body>
   <div id="app">
-    <header class="topbar" id="topbar">
-      <div class="user-profile">
+    <!-- BARRA SUPERIOR TRANSPARENTE ESTILO RPG FOFO -->
+    <header class="topbar cozy-topbar" id="topbar">
+      <div class="cozy-pill left-pill">
         <div class="avatar-box">
           <img id="topbar-avatar" src="assets/idle/p1_1.png" alt="Avatar" />
         </div>
@@ -18,37 +19,41 @@
             <strong id="topbar-name">Cogumelo</strong>
             <button id="btn-edit-name" class="icon-mini" title="Editar apelido">✏️</button>
           </div>
-          <span id="topbar-location">Lobby • Fenda da Floresta (4R)</span>
+          <span id="topbar-location">Vila dos Cogumelos</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="pill pill-wins">Vitórias: <strong id="topbar-wins">0</strong></div>
-        <button id="btn-friends-toggle" class="pill pill-friends">👥 Amigos (<span id="online-count">1</span>)</button>
-        <button id="btn-sound" class="pill pill-sound">Som: On</button>
-        <button id="btn-exit-match" class="pill pill-exit hidden">Sair</button>
+        <button id="btn-open-ranking" class="cozy-pill action-pill">🏆 Ranking</button>
+        <div class="cozy-pill">Vitórias: <strong id="topbar-wins">0</strong></div>
+        <button id="btn-friends-toggle" class="cozy-pill action-pill">👥 Amigos (<span id="online-count">1</span>)</button>
+        <button id="btn-sound" class="cozy-pill action-pill">Som: On</button>
+        <button id="btn-exit-match" class="cozy-pill exit-pill hidden">Sair</button>
       </div>
     </header>
 
-    <main id="screen-lobby" class="screen active">
-      <aside class="lobby-sidebar compact">
-        <button id="btn-open-ranking" class="btn-gold-outline">🏆 Ranking Global</button>
-      </aside>
-
-      <section class="lobby-showcase">
-        <span class="rank-badge" id="showcase-rank">Cogumelo Iniciante</span>
+    <!-- TELA 1: LOBBY NA CLAREIRA DA CASA COGUMELO -->
+    <main id="screen-lobby" class="screen active cozy-lobby">
+      <!-- Personagem centralizado na clareira em frente à casa cogumelo -->
+      <section class="cozy-stage">
+        <span class="cozy-rank-tag" id="showcase-rank">Cogumelo Iniciante</span>
         <h1 id="showcase-name">Cogumelo</h1>
-        <p class="skin-subtitle" id="showcase-skin-title">Guardião da Floresta</p>
-
         <div class="character-stage">
-          <img id="showcase-sprite" src="assets/idle/p1_1.png" alt="Personagem" />
+          <img id="showcase-sprite" src="assets/idle/p1_1.png" alt="Seu Personagem" />
           <div class="stage-shadow"></div>
         </div>
       </section>
 
-      <button id="btn-open-hall" class="btn-play-cyan">Jogar / Salas</button>
+      <!-- Barra inferior estilo a foto: Botão Jogar com Bichinho Fofo (sem texto!) -->
+      <div class="cozy-bottom-hud">
+        <button id="btn-open-hall" class="cute-creature-btn" title="Jogar / Entrar nas Salas">
+          <img id="btn-play-creature-img" src="assets/idle/p1_1.png" alt="Jogar" />
+          <span class="creature-badge">⚔️</span>
+        </button>
+      </div>
     </main>
 
+    <!-- TELA 2: SALÃO DE BATALHA -->
     <section id="screen-hall" class="screen">
       <div class="ddtank-panel">
         <div class="panel-header">
@@ -67,6 +72,7 @@
         <div class="room-list-container" id="hall-room-list"></div>
       </div>
     </section>
+
     <section id="screen-room" class="screen">
       <div class="ddtank-room-box">
         <div class="room-top">
@@ -185,3 +191,4 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+
