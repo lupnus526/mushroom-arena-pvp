@@ -148,7 +148,6 @@ class LobbyManager {
       document.getElementById('invite-toast').classList.add('hidden');
     };
   }
-
   initSocket() {
     if (!this.socket) return;
 
@@ -198,12 +197,19 @@ class LobbyManager {
   showScreen(name) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(`screen-${name}`).classList.add('active');
-    document.getElementById('btn-exit-match').classList.toggle('hidden', name !== 'arena');
+
+    // Mostra o painel superior APENAS no Lobby; oculta nas salas e no PvP
+    const topbar = document.getElementById('topbar');
+    if (topbar) {
+      topbar.classList.toggle('hidden', name !== 'lobby');
+    }
+    if (name !== 'lobby') {
+      document.getElementById('friends-drawer').classList.add('hidden');
+    }
   }
 
   renderProfile() {
     document.getElementById('topbar-name').textContent = this.profile.name;
-    document.getElementById('topbar-wins').textContent = this.profile.wins;
     document.getElementById('showcase-name').textContent = this.profile.name;
 
     const badge = document.getElementById('showcase-rank');
@@ -371,4 +377,3 @@ class LobbyManager {
     }
   }
 }
-
